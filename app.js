@@ -69,6 +69,39 @@
       "",
       "[English]",
       "Act as an art director for a night-run campaign. Build a 1080×1920 vertical '2026 NIGHT RUN' poster from the attached night run photo (or a black ground if none). Palette: #0A0A0B black, off-white, orange #FF5A1F; photo darkened (-1.2 EV). Big bold title '2026 NIGHT RUN' at top, small monospace 'JAN — DEC' label, and at the bottom a 'TOTAL DISTANCE' label with a large empty number slot. Leave the 12-month bar chart (JAN–DEC) and the total-distance number EMPTY — thin 1px guide lines and blank slots only — because they will be typed manually in CapCut. Never invent numbers, percentages or monthly values. Small '2026 · @a.jo_c' in the margin. Sharp square corners, hairline grid, no glow, no rounded shapes. Output 1080×1920 PNG."
+    ].join("\n"),
+
+    weekly: [
+      "[역할]",
+      "너는 초보 러너를 돕는 러닝 코치다. 첨부한 가민 주간 기록(CSV 파일 또는 가민 커넥트 스크린샷 1~2장)만 보고, 1분이면 읽히는 「주간 훈련 리포트」를 써 줘.",
+      "",
+      "[첨부]",
+      "1) 이번 주(월~일) 가민 커넥트 기록 — CSV 파일 또는 활동 화면 스크린샷",
+      "2) (선택) 이번 주에 뛴 활동 목록 화면 스크린샷",
+      "",
+      "[먼저 확인 — 지어내기 금지]",
+      "- 첨부에서 실제로 읽을 수 있는 값만 사용해. 보이지 않는 값은 '기록 없음'이라고 쓰고 절대 숫자를 지어내지 마.",
+      "- 이번 주 기간(월~일)과 러닝 횟수·총 거리·총 시간·평균 페이스를 맨 위에 요약해.",
+      "",
+      "[리포트 구성 — 이 순서 그대로]",
+      "1. 한 줄 총평: 이번 주를 15자 안팎의 한 문장으로. 칭찬이 먼저.",
+      "2. 이번 주 숫자: 러닝 횟수 / 총 거리(km) / 총 시간 / 평균 페이스(분:초/km) — 표로.",
+      "3. 잘한 점 2가지: 첨부 기록에서 실제로 확인한 근거를 한 줄씩 붙여서.",
+      "4. 다음 주에 바꿀 것 1가지: 딱 하나만, 누구나 바로 해볼 수 있게 아주 쉽게.",
+      "5. 다음 주 예시 훈련 3개: 요일·거리·페이스(편하게 / 조금 빠르게) — 주간 총 거리는 이번 주의 ±10% 안에서.",
+      "",
+      "[말투]",
+      "- 초보 러너에게 말하듯 쉽고 짧게. 전문 용어는 괄호로 한글 뜻을 붙여 (예: 케이던스(1분당 발걸음 수), 페이스(1km당 걸린 시간)).",
+      "- 칭찬 1 + 개선 1. 의학적 진단·치료 표현은 쓰지 말고, 통증 이야기가 나오면 전문가 상담을 권해.",
+      "",
+      "[금지]",
+      "- 첨부에 없는 숫자·활동을 지어내기. 이름·지역·집 주소 추측 금지. 부상 원인을 단정하는 진단 금지.",
+      "",
+      "[출력]",
+      "- 한국어로 먼저 쓰고, 맨 아래에 같은 내용을 5줄 안팎의 English Summary로 짧게 붙여 줘.",
+      "",
+      "[English]",
+      "You are a running coach writing a short 'Weekly Training Report' for a beginner runner. Use ONLY the attached Garmin weekly data (CSV or screenshots) — never invent numbers; write 'no data' for anything not visible. Start with the week range and run count, total distance, total time and average pace. Then: (1) one-sentence summary, (2) numbers table, (3) two things done well with evidence from the data, (4) one simple change for next week, (5) three easy sessions for next week keeping weekly distance within ±10%. Friendly, plain tone; explain jargon in parentheses; no medical diagnosis. Write in Korean first, then a 5-line English summary at the end."
     ].join("\n")
   };
 
@@ -143,8 +176,8 @@
     });
   });
 
-  /* ── HASH ENTRY : #garmin / #art / #night → scroll + highlight ───── */
-  var TARGET_IDS = { garmin: true, art: true, night: true };
+  /* ── HASH ENTRY : #garmin / #art / #night / #weekly → scroll + highlight ───── */
+  var TARGET_IDS = { garmin: true, art: true, night: true, weekly: true };
 
   function focusFromHash(initial) {
     var id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
