@@ -1,0 +1,185 @@
+/* ==========================================================================
+   @a.jo_c — 가민 데이터 × AI 활용법 · ajo-hub
+   app.js : prompts · copy-to-clipboard (with toast + fallback) · hash focus
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ── AI PROMPTS (한글 + English) ─────────────────────────────────── */
+  var PROMPTS = {
+    garmin: [
+      "[역할]",
+      "너는 스포츠 데이터 인포그래픽 디자이너다. 첨부한 세로형 템플릿(1080×1920)의 레이아웃·폰트·색·그리드를 픽셀 단위로 그대로 유지한 채, 지정된 사진과 숫자 4개만 내 기록으로 교체해 줘.",
+      "",
+      "[첨부]",
+      "1) 템플릿 이미지: 검정 배경(#050608) · 오렌지(#FF5A1F) 포인트의 '2026 YEAR IN RUN' 계기판",
+      "2) 내 사진 1장: 얼굴 또는 러닝 중 상반신 (정면, 밝은 곳에서 찍은 것)",
+      "",
+      "[바꿀 숫자] — { } 안을 내 가민 기록으로 바꿔서 붙여넣기 (아래는 예시 값)",
+      "· ACTIVITIES(활동 횟수): {120}",
+      "· DISTANCE(총 거리): {1,000.0 KM}",
+      "· MOVING TIME(이동 시간): {100H 00M}",
+      "· ELEVATION(누적 상승고도): {8,500 M}",
+      "",
+      "[할 일]",
+      "1. 좌상단 'YOUR PHOTO' 박스 안에만 내 사진을 넣어. 오렌지(#FF5A1F) 듀오톤 + 가로 스캔라인을 적용하고, 박스 밖 네 모서리의 오렌지 브래킷은 그대로 둬. 얼굴이 잘리지 않게 정면 상반신으로 크롭.",
+      "2. ACTIVITIES · DISTANCE · MOVING TIME · ELEVATION 네 줄의 오른쪽 값만 내 숫자로 바꿔. 왼쪽 라벨, 오른쪽 정렬, 흰색(#F4F5F9) 굵은 콘덴스드 숫자, 콤마·단위(KM · M · H M) 표기 형식을 그대로 유지해.",
+      "3. 나머지(원형 월별 눈금, '2026 YEAR IN RUN', 하단 게이지, '@a.jo_c · SEE YOU IN 2027')는 한 글자도 바꾸지 마.",
+      "4. 숫자는 반올림하거나 줄이지 말고 내가 준 값 그대로 한 글자씩 정확히. 결과물은 1080×1920 PNG로 저장할 수 있게 출력해.",
+      "",
+      "[금지] 템플릿에 없는 새 문구·로고·워터마크·여분의 숫자 추가 금지. 글자는 뭉개지 말고 또렷하게.",
+      "",
+      "[English]",
+      "You are a sports-data infographic designer. Using the attached 1080×1920 dark editorial running dashboard template, keep the entire layout, typography, orange (#FF5A1F) accents, hairline grid and every other element pixel-identical. Replace ONLY: (1) the top-left photo inside the corner brackets with the supplied portrait, rendered as an orange duotone with horizontal scanlines; (2) the four right-aligned values — ACTIVITIES {n}, DISTANCE {x,xxx.x KM}, MOVING TIME {xxxH xxM}, ELEVATION {xx,xxx M} — in the same bold condensed white type. Do not add or remove any other text or graphic. Output a crisp 1080×1920 PNG."
+    ].join("\n"),
+
+    art: [
+      "[역할]",
+      "너는 나이키 런 클럽·가민 캠페인을 만드는 아트 디렉터다. 첨부한 내 러닝 GPS 스티커를 '작품'으로 만드는 세로 포스터를 디자인해 줘.",
+      "",
+      "[첨부]",
+      "1) GPS 스티커 PNG: 투명 배경에 주황(#FF5A1F) 선으로 그린 내 러닝 경로 (그대로 쓸 것)",
+      "2) (선택) 그날 찍은 러닝 사진 1장",
+      "",
+      "[할 일]",
+      "1. 1080×1920(9:16) 세로 포스터. 배경은 #0A0A0B 블랙. 사진을 넣을 경우 흑백 또는 저채도로 어둡게(노출 -1.5EV) 깔아 스티커가 가장 선명하게 보이게 해.",
+      "2. GPS 스티커를 포스터의 주인공으로 크게 배치해. 경로 선의 모양·굵기·비율은 절대 바꾸지 말고 원본 PNG를 그대로 올려. 선을 새로 그리거나 매끄럽게 다듬거나 점·지도·도로명을 추가하지 마.",
+      "3. 텍스트는 경로와 겹치지 않는 여백에만, 작은 모노스페이스 영문으로: 상단 'THIS IS MY ART', 하단 '2026 · @a.jo_c'.",
+      "4. 색은 검정·오프화이트·오렌지(#FF5A1F) 3색만. 둥근 모서리·알약형·그라데이션·발광 효과 금지, 직각 그리드와 얇은 1px 라인만.",
+      "5. 완성본은 1080×1920 PNG로 출력해.",
+      "",
+      "[금지] 경로를 새로 그리기, 지명·주소·집 주변 지도 표시, 워터마크·로고·여분의 텍스트 추가 금지.",
+      "",
+      "[English]",
+      "Act as an art director for a Nike Run Club / Garmin campaign poster. Create a 1080×1920 vertical poster on a #0A0A0B black ground where the attached transparent orange (#FF5A1F) GPS route sticker is the hero piece of art. Place the sticker large and untouched — never redraw, smooth or alter the route line, and add no map, place names or dots. If a run photo is supplied, use it dark and desaturated (-1.5 EV) behind the sticker. Type only in small monospace English in the empty margins: 'THIS IS MY ART' at the top, '2026 · @a.jo_c' at the bottom. Palette: black, off-white, orange only. Sharp square corners, 1px hairlines, no rounded shapes, no glow, no gradients, no watermark. Output 1080×1920 PNG."
+    ].join("\n"),
+
+    night: [
+      "[역할]",
+      "너는 나이트런 캠페인 포스터를 만드는 아트 디렉터다. 첨부한 밤 러닝 사진으로 '2026 NIGHT RUN' 세로 포스터를 만들어 줘.",
+      "",
+      "[첨부] 밤에 찍은 러닝 사진 1장 (가로등·야경·내 실루엣). 없으면 블랙 배경으로 만들어 줘.",
+      "",
+      "[할 일]",
+      "1. 1080×1920(9:16) 세로 포스터. 배경 #0A0A0B, 포인트 오렌지 #FF5A1F. 사진은 어둡게(노출 -1.2EV) 처리하고, 위쪽 절반에 크게 배치하거나 전체 배경으로 써.",
+      "2. 상단에 큰 볼드 제목 '2026 NIGHT RUN', 그 아래 작은 모노 라벨 'JAN — DEC', 하단에 'TOTAL DISTANCE' 라벨과 큰 숫자 자리를 만들어 줘.",
+      "3. 12개월 막대그래프(JAN~DEC)와 누적 거리 숫자는 내가 캡컷(CapCut)에서 직접 입력할 거야. 그러니 막대와 숫자를 지어내지 말고, 얇은 1px 가이드 라인과 빈 슬롯 12칸 + 숫자 자리만 비워 둬. (임의의 숫자·퍼센트·가짜 월별 값 절대 금지)",
+      "4. 여백에 작게 '2026 · @a.jo_c' 표기. 색은 검정·오프화이트·오렌지 3색만, 각진 그리드와 얇은 1px 라인만. 둥근 모서리·알약형·발광 효과 금지.",
+      "5. 1080×1920 PNG로 출력해.",
+      "",
+      "[English]",
+      "Act as an art director for a night-run campaign. Build a 1080×1920 vertical '2026 NIGHT RUN' poster from the attached night run photo (or a black ground if none). Palette: #0A0A0B black, off-white, orange #FF5A1F; photo darkened (-1.2 EV). Big bold title '2026 NIGHT RUN' at top, small monospace 'JAN — DEC' label, and at the bottom a 'TOTAL DISTANCE' label with a large empty number slot. Leave the 12-month bar chart (JAN–DEC) and the total-distance number EMPTY — thin 1px guide lines and blank slots only — because they will be typed manually in CapCut. Never invent numbers, percentages or monthly values. Small '2026 · @a.jo_c' in the margin. Sharp square corners, hairline grid, no glow, no rounded shapes. Output 1080×1920 PNG."
+    ].join("\n")
+  };
+
+  /* ── TOAST ───────────────────────────────────────────────────────── */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text || "복사됨 ✓";
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 1700);
+  }
+
+  /* ── CLIPBOARD (navigator.clipboard → execCommand fallback) ──────── */
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          function () { resolve(true); },
+          function () { resolve(legacyCopy(text)); }
+        );
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  var copyButtons = document.querySelectorAll(".js-copy");
+  Array.prototype.forEach.call(copyButtons, function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-prompt");
+      var text = PROMPTS[key];
+      if (!text) return;
+      var label = btn.querySelector(".btn-text") || btn;
+      var original = btn.getAttribute("data-orig-label") || label.textContent;
+      btn.setAttribute("data-orig-label", original);
+
+      copyText(text).then(function (ok) {
+        if (ok) {
+          showToast("복사됨 ✓");
+          label.textContent = "복사됨 ✓";
+          btn.classList.add("is-copied");
+          window.setTimeout(function () {
+            label.textContent = original;
+            btn.classList.remove("is-copied");
+          }, 1700);
+        } else {
+          showToast("복사가 막혔어요 — 길게 눌러 선택해 주세요");
+        }
+      });
+    });
+  });
+
+  /* ── HASH ENTRY : #garmin / #art / #night → scroll + highlight ───── */
+  var TARGET_IDS = { garmin: true, art: true, night: true };
+
+  function focusFromHash(initial) {
+    var id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+    if (!id) return;
+
+    // clear previous target state
+    var prev = document.querySelectorAll(".card.is-target");
+    Array.prototype.forEach.call(prev, function (c) {
+      c.classList.remove("is-target", "flash");
+    });
+
+    if (!TARGET_IDS[id]) return; // #top, #saengche … keep native anchor behaviour
+    var card = document.getElementById(id);
+    if (!card) return;
+
+    card.classList.add("is-target");
+    // restart flash animation
+    window.requestAnimationFrame(function () {
+      card.classList.add("flash");
+      window.setTimeout(function () { card.classList.remove("flash"); }, 950);
+    });
+
+    // scroll (respecting scroll-margin-top for the sticky bar)
+    try {
+      card.scrollIntoView({ behavior: initial ? "auto" : "smooth", block: "start" });
+    } catch (e) {
+      card.scrollIntoView();
+    }
+  }
+
+  window.addEventListener("hashchange", function () { focusFromHash(false); });
+
+  if (document.readyState === "complete") {
+    focusFromHash(true);
+  } else {
+    window.addEventListener("load", function () { focusFromHash(true); });
+  }
+})();
