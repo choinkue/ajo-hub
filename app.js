@@ -1,6 +1,7 @@
 /* ==========================================================================
-   @a.jo_c — 가민 데이터 × AI 활용법 · ajo-hub
-   app.js : prompts · copy-to-clipboard (with toast + fallback) · hash focus
+   @a.jo_c — 가민 데이터 × AI 활용법 · ajo-hub v3
+   app.js : prompts · copy-to-clipboard (toast + fallback) · hash router
+            (#home gate / #lab gallery / #garmin #art #night #weekly item / #saengche)
    ========================================================================== */
 (function () {
   "use strict";
@@ -176,43 +177,88 @@
     });
   });
 
-  /* ── HASH ENTRY : #garmin / #art / #night / #weekly → scroll + highlight ───── */
-  var TARGET_IDS = { garmin: true, art: true, night: true, weekly: true };
+  /* ── 프롬프트 원문(pre) 채우기 ───────────────────────────────────── */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-prompt-view]"), function (el) {
+    var key = el.getAttribute("data-prompt-view");
+    if (PROMPTS[key]) el.textContent = PROMPTS[key];
+  });
 
-  function focusFromHash(initial) {
-    var id = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
-    if (!id) return;
+  /* ── HASH ROUTER ─────────────────────────────────────────────────── *
+     #home / (none)  → 홈 게이트 (2트랙 선택)
+     #lab            → 01 가민 AI 갤러리 (사진 클릭형)
+     #garmin #art #night #weekly → 해당 항목 프롬프트 + 만드는 법 (게이트 건너뜀)
+     #saengche       → 02 생체마스터
+   * ────────────────────────────────────────────────────────────────── */
+  var ITEM_KEYS = ["garmin", "art", "night", "weekly"];
+  var TITLES = {
+    home: "@a.jo_c — 가민 데이터 × AI 활용법",
+    lab: "가민 AI · GARMIN × AI LAB — @a.jo_c",
+    garmin: "연말 결산 계기판 · 프롬프트와 만드는 법 — @a.jo_c",
+    art: "THIS IS MY ART · 프롬프트와 만드는 법 — @a.jo_c",
+    night: "2026 NIGHT RUN · 프롬프트와 만드는 법 — @a.jo_c",
+    weekly: "AI 주간 훈련 리포트 · 프롬프트와 만드는 법 — @a.jo_c",
+    saengche: "생체마스터 · 생활스포츠지도사 2급 — @a.jo_c"
+  };
 
-    // clear previous target state
-    var prev = document.querySelectorAll(".card.is-target");
-    Array.prototype.forEach.call(prev, function (c) {
-      c.classList.remove("is-target", "flash");
-    });
+  var views = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".view"), function (el) {
+    views[el.getAttribute("data-view")] = el;
+  });
+  var backEl = document.getElementById("top-back");
+  var current = null;
 
-    if (!TARGET_IDS[id]) return; // #top, #saengche … keep native anchor behaviour
-    var card = document.getElementById(id);
-    if (!card) return;
-
-    card.classList.add("is-target");
-    // restart flash animation
-    window.requestAnimationFrame(function () {
-      card.classList.add("flash");
-      window.setTimeout(function () { card.classList.remove("flash"); }, 950);
-    });
-
-    // scroll (respecting scroll-margin-top for the sticky bar)
-    try {
-      card.scrollIntoView({ behavior: initial ? "auto" : "smooth", block: "start" });
-    } catch (e) {
-      card.scrollIntoView();
-    }
+  function viewForHash(hash) {
+    var id = "";
+    try { id = decodeURIComponent((hash || "").replace(/^#/, "")); }
+    catch (e) { id = (hash || "").replace(/^#/, ""); }
+    if (!id || id === "top" || id === "home") return "home";
+    if (id === "lab" || id === "garmin-ai" || id === "gpx3d") return "lab";
+    if (id === "saengche") return "saengche";
+    if (ITEM_KEYS.indexOf(id) !== -1) return id;
+    return "home";
   }
 
-  window.addEventListener("hashchange", function () { focusFromHash(false); });
+  function applyView(view) {
+    if (!views[view]) view = "home";
+    if (current === view) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    current = view;
 
-  if (document.readyState === "complete") {
-    focusFromHash(true);
+    for (var key in views) {
+      if (Object.prototype.hasOwnProperty.call(views, key)) {
+        if (key === view) views[key].classList.add("is-active");
+        else views[key].classList.remove("is-active");
+      }
+    }
+    document.body.setAttribute("data-view", view);
+    document.title = TITLES[view] || TITLES.home;
+
+    if (backEl) {
+      if (ITEM_KEYS.indexOf(view) !== -1) {
+        backEl.setAttribute("href", "#lab");
+        backEl.textContent = "← 갤러리";
+      } else {
+        backEl.setAttribute("href", "#home");
+        backEl.textContent = "← HOME";
+      }
+    }
+
+    /* 새 화면은 항상 맨 위부터 */
+    try { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function routeFromHash() {
+    applyView(viewForHash(window.location.hash));
+  }
+
+  window.addEventListener("hashchange", routeFromHash);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", routeFromHash);
   } else {
-    window.addEventListener("load", function () { focusFromHash(true); });
+    routeFromHash();
   }
 })();
