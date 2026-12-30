@@ -1,5 +1,5 @@
 /* ==========================================================================
-   @a.jo_c — 가민 데이터 × AI 활용법 · ajo-hub v3
+   @a.jo_c — 가민 데이터 × AI 활용법 · ajo-hub v4
    app.js : prompts · copy-to-clipboard (toast + fallback) · hash router
             (#home gate / #lab gallery / #garmin #art #night #weekly item / #saengche)
    ========================================================================== */
@@ -207,6 +207,17 @@
   var backEl = document.getElementById("top-back");
   var current = null;
 
+  var jumpLinks = document.querySelectorAll("[data-jump]");
+
+  function markJump(hash) {
+    var key = hash === "#tools" ? "tools"
+      : (current === "home" || current === "saengche") ? current : "lab";
+    Array.prototype.forEach.call(jumpLinks, function (a) {
+      if (a.getAttribute("data-jump") === key) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
   function viewForHash(hash) {
     var id = "";
     try { id = decodeURIComponent((hash || "").replace(/^#/, "")); }
@@ -251,7 +262,24 @@
   }
 
   function routeFromHash() {
-    applyView(viewForHash(window.location.hash));
+    var hash = window.location.hash;
+    var view = viewForHash(hash);
+    /* 홈에서 #tools 로 갈 때는 맨 위로 되감지 않는다 (아래 scrollIntoView 와 충돌) */
+    if (!(hash === "#tools" && current === view)) applyView(view);
+    markJump(hash);
+    if (hash === "#tools") {
+      var tools = document.getElementById("tools");
+      if (tools) tools.scrollIntoView();
+    }
+  }
+
+  /* 본문 바로가기: 해시 라우터를 건드리지 않고 포커스만 옮긴다 */
+  var skip = document.querySelector(".skip");
+  if (skip) {
+    skip.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("main").focus();
+    });
   }
 
   window.addEventListener("hashchange", routeFromHash);
@@ -260,5 +288,49 @@
     document.addEventListener("DOMContentLoaded", routeFromHash);
   } else {
     routeFromHash();
+  }
+
+  /* ── LIGHTBOX (Esc 닫기 · ←/→ 이동) ─────────────────────────────── */
+  var box = document.getElementById("lightbox");
+  if (box && typeof box.showModal === "function") {
+    var lbImg = document.getElementById("lb-img");
+    var lbCaption = document.getElementById("lb-caption");
+    var lbCount = document.getElementById("lb-count");
+    var group = [];
+    var index = 0;
+    var opener = null;
+
+    var show = function (i) {
+      index = (i + group.length) % group.length;
+      var item = group[index];
+      lbImg.src = item.getAttribute("data-src");
+      lbImg.alt = item.getAttribute("data-caption");
+      lbCaption.textContent = item.getAttribute("data-caption");
+      lbCount.textContent = (index + 1) + " / " + group.length;
+    };
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lightbox]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-lightbox");
+        group = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox="' + name + '"]'));
+        opener = btn;
+        show(group.indexOf(btn));
+        box.showModal();
+        document.body.classList.add("lb-open");
+      });
+    });
+
+    document.getElementById("lb-close").addEventListener("click", function () { box.close(); });
+    document.getElementById("lb-prev").addEventListener("click", function () { show(index - 1); });
+    document.getElementById("lb-next").addEventListener("click", function () { show(index + 1); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+    });
+    box.addEventListener("close", function () {
+      document.body.classList.remove("lb-open");
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", function () { if (box.open) box.close(); });
   }
 })();

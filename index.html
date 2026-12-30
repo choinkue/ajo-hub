@@ -9,27 +9,40 @@
 <meta property="og:title" content="@a.jo_c — 가민 데이터 × AI 활용법">
 <meta property="og:description" content="가민 러닝 기록을 연말 결산·GPS 아트·나이트런·주간 리포트로. 사진을 누르면 프롬프트 복사 → 만드는 법.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0B'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%23FF5A1F' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='16' fill='%23FF5A1F' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<meta property="og:url" content="https://choinkue.github.io/ajo-hub/">
+<meta property="og:image" content="https://choinkue.github.io/ajo-hub/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="@a.jo_c — 가민 데이터 × AI 활용법">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@a.jo_c — 가민 데이터 × AI 활용법">
+<meta name="twitter:description" content="가민 러닝 기록을 연말 결산·GPS 아트·나이트런·주간 리포트로. 사진을 누르면 프롬프트 복사 → 만드는 법.">
+<meta name="twitter:image" content="https://choinkue.github.io/ajo-hub/assets/og-card.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body data-view="home">
 
 <!-- ── TOP BAR ───────────────────────────────────────────── -->
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="topbar">
   <a class="brand" href="#home" aria-label="@a.jo_c 가민 데이터 × AI 활용법 홈">
     <span class="brand-handle">@a.jo_c</span>
     <span class="brand-sub">가민 데이터 × AI 활용법</span>
   </a>
   <a class="top-back" id="top-back" href="#home">← HOME</a>
+  <nav class="jump" aria-label="섹션 바로가기">
+    <a href="#home" data-jump="home">홈</a>
+    <a href="#lab" data-jump="lab">가민 AI</a>
+    <a href="#saengche" data-jump="saengche">생체마스터</a>
+    <a href="#tools" data-jump="tools">도구</a>
+  </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ════════════════════════════════════════════════════════
      VIEW · HOME (2트랙 게이트)
@@ -62,6 +75,16 @@
     </nav>
   </div>
 
+  <section class="tools" id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">러닝 도구</h2>
+    <a class="tool-card" href="./run-globe/">
+      <span class="tool-kicker">R-GLOBE · GPX WEB GENERATOR</span>
+      <strong>R-GLOBE</strong>
+      <span class="tool-desc">GPX를 올리면 3D 지구본 러닝 트랙 + 12개월 격자 포스터(1080×1920 PNG). 파일은 내 기기 밖으로 나가지 않아요.</span>
+      <span class="tool-go"><span>R-GLOBE 열기</span><i aria-hidden="true">→</i></span>
+    </a>
+  </section>
+
   <div class="gate-links">
     <p class="gate-links-tag">LINKS · 바로가기</p>
     <a class="gate-link" href="https://blog.naver.com/jojo__o" target="_blank" rel="noopener">
@@ -90,9 +113,10 @@
     <div class="gallery" aria-label="가민 AI 템플릿 갤러리">
 
       <!-- 01 · garmin -->
+      <div class="shot-wrap">
       <a class="shot" href="#garmin" data-shot="garmin">
         <figure class="shot-fig">
-          <img src="assets/template-garmin-2026.png" alt="연말 결산 계기판 빈 템플릿 — 왼쪽 위 YOUR PHOTO 실루엣과 000 플레이스홀더 숫자" width="1080" height="1920">
+          <img src="assets/template-garmin-2026.png" alt="연말 결산 계기판 빈 템플릿 — 왼쪽 위 YOUR PHOTO 실루엣과 000 플레이스홀더 숫자" width="1080" height="1920" loading="lazy">
         </figure>
         <div class="shot-meta">
           <p class="shot-kicker">01 · YEAR IN RUN · 연말 결산</p>
@@ -101,8 +125,11 @@
           <span class="shot-cta">프롬프트 <i aria-hidden="true">→</i></span>
         </div>
       </a>
+        <button class="zoom-btn" type="button" data-lightbox="gallery" data-src="assets/template-garmin-2026.png" data-caption="연말 결산 계기판" aria-label="연말 결산 계기판 이미지 크게 보기">크게 보기</button>
+      </div>
 
       <!-- 02 · art -->
+      <div class="shot-wrap">
       <a class="shot" href="#art" data-shot="art">
         <figure class="shot-fig">
           <img src="assets/preview-art.png" alt="THIS IS MY ART 포스터 예시 — 검정 배경에 주황 GPS 경로 스티커" width="1080" height="1920" loading="lazy">
@@ -114,8 +141,11 @@
           <span class="shot-cta">프롬프트 <i aria-hidden="true">→</i></span>
         </div>
       </a>
+        <button class="zoom-btn" type="button" data-lightbox="gallery" data-src="assets/preview-art.png" data-caption="THIS IS MY ART" aria-label="THIS IS MY ART 이미지 크게 보기">크게 보기</button>
+      </div>
 
       <!-- 03 · night -->
+      <div class="shot-wrap">
       <a class="shot" href="#night" data-shot="night">
         <figure class="shot-fig">
           <img src="assets/preview-night.png" alt="2026 NIGHT RUN 포스터 예시 — 2026 NIGHT RUN 제목과 JAN→DEC 빈 슬롯 12칸" width="1080" height="1920" loading="lazy">
@@ -127,8 +157,11 @@
           <span class="shot-cta">프롬프트 <i aria-hidden="true">→</i></span>
         </div>
       </a>
+        <button class="zoom-btn" type="button" data-lightbox="gallery" data-src="assets/preview-night.png" data-caption="2026 NIGHT RUN" aria-label="2026 NIGHT RUN 이미지 크게 보기">크게 보기</button>
+      </div>
 
       <!-- 05 · weekly -->
+      <div class="shot-wrap">
       <a class="shot" href="#weekly" data-shot="weekly">
         <figure class="shot-fig">
           <img src="assets/preview-weekly.png" alt="AI 주간 훈련 리포트 예시 — 주간 숫자 4칸과 한 줄 총평·잘한 점·다음 주 훈련" width="1080" height="1920" loading="lazy">
@@ -140,6 +173,8 @@
           <span class="shot-cta">프롬프트 <i aria-hidden="true">→</i></span>
         </div>
       </a>
+        <button class="zoom-btn" type="button" data-lightbox="gallery" data-src="assets/preview-weekly.png" data-caption="AI 주간 훈련 리포트" aria-label="AI 주간 훈련 리포트 이미지 크게 보기">크게 보기</button>
+      </div>
 
     </div>
 
@@ -230,7 +265,7 @@
             <h4><span class="tno">00</span>빈 템플릿 미리보기 — 바꿀 자리는 딱 두 곳</h4>
             <div class="preview-row">
               <figure class="preview-fig">
-                <img src="assets/template-garmin-2026.png" alt="비식별화된 빈 템플릿 — 왼쪽 위 YOUR PHOTO 실루엣과 000 플레이스홀더 숫자" loading="lazy" width="1080" height="1920">
+                <button class="zoom-trigger" type="button" data-lightbox="garmin" data-src="assets/template-garmin-2026.png" data-caption="비식별화된 빈 템플릿 — 왼쪽 위 YOUR PHOTO 실루엣과 000 플레이스홀더 숫자" aria-label="크게 보기: 비식별화된 빈 템플릿 — 왼쪽 위 YOUR PHOTO 실루엣과 000 플레이스홀더 숫자"><img src="assets/template-garmin-2026.png" alt="비식별화된 빈 템플릿 — 왼쪽 위 YOUR PHOTO 실루엣과 000 플레이스홀더 숫자" loading="lazy" width="1080" height="1920"></button>
               </figure>
               <ul class="preview-list">
                 <li><b>① 왼쪽 위</b> — 회색 실루엣 자리에 내 사진</li>
@@ -372,7 +407,7 @@
 
           <div class="ex">
             <figure class="ex-fig">
-              <img src="assets/preview-art.png" alt="THIS IS MY ART 포스터 완성 예시 — 검정 배경에 주황 GPS 경로 스티커" loading="lazy" width="1080" height="1920">
+              <button class="zoom-trigger" type="button" data-lightbox="art" data-src="assets/preview-art.png" data-caption="THIS IS MY ART 포스터 완성 예시 — 검정 배경에 주황 GPS 경로 스티커" aria-label="크게 보기: THIS IS MY ART 포스터 완성 예시 — 검정 배경에 주황 GPS 경로 스티커"><img src="assets/preview-art.png" alt="THIS IS MY ART 포스터 완성 예시 — 검정 배경에 주황 GPS 경로 스티커" loading="lazy" width="1080" height="1920"></button>
             </figure>
             <div class="ex-body">
               <span class="ex-k">완성 예시 · EXAMPLE</span>
@@ -422,15 +457,15 @@
             <h4><span class="tno">05</span>예시 스티커 — 지명·주소 없는 주황 GPS 경로 3개</h4>
             <div class="sticker-row">
               <figure>
-                <img src="assets/gps-route-01.png" alt="주황색 GPS 경로 스티커 예시 01" loading="lazy" width="600" height="960">
+                <button class="zoom-trigger" type="button" data-lightbox="art" data-src="assets/gps-route-01.png" data-caption="주황색 GPS 경로 스티커 예시 01" aria-label="크게 보기: 주황색 GPS 경로 스티커 예시 01"><img src="assets/gps-route-01.png" alt="주황색 GPS 경로 스티커 예시 01" loading="lazy" width="600" height="960"></button>
                 <figcaption>ROUTE 01</figcaption>
               </figure>
               <figure>
-                <img src="assets/gps-route-02.png" alt="주황색 GPS 경로 스티커 예시 02" loading="lazy" width="600" height="960">
+                <button class="zoom-trigger" type="button" data-lightbox="art" data-src="assets/gps-route-02.png" data-caption="주황색 GPS 경로 스티커 예시 02" aria-label="크게 보기: 주황색 GPS 경로 스티커 예시 02"><img src="assets/gps-route-02.png" alt="주황색 GPS 경로 스티커 예시 02" loading="lazy" width="600" height="960"></button>
                 <figcaption>ROUTE 02</figcaption>
               </figure>
               <figure>
-                <img src="assets/gps-route-03.png" alt="주황색 GPS 경로 스티커 예시 03" loading="lazy" width="600" height="960">
+                <button class="zoom-trigger" type="button" data-lightbox="art" data-src="assets/gps-route-03.png" data-caption="주황색 GPS 경로 스티커 예시 03" aria-label="크게 보기: 주황색 GPS 경로 스티커 예시 03"><img src="assets/gps-route-03.png" alt="주황색 GPS 경로 스티커 예시 03" loading="lazy" width="600" height="960"></button>
                 <figcaption>ROUTE 03</figcaption>
               </figure>
             </div>
@@ -520,7 +555,7 @@
 
           <div class="ex">
             <figure class="ex-fig">
-              <img src="assets/preview-night.png" alt="2026 NIGHT RUN 포스터 완성 예시 — 2026 NIGHT RUN 제목과 JAN→DEC 빈 슬롯 12칸" loading="lazy" width="1080" height="1920">
+              <button class="zoom-trigger" type="button" data-lightbox="night" data-src="assets/preview-night.png" data-caption="2026 NIGHT RUN 포스터 완성 예시 — 2026 NIGHT RUN 제목과 JAN→DEC 빈 슬롯 12칸" aria-label="크게 보기: 2026 NIGHT RUN 포스터 완성 예시 — 2026 NIGHT RUN 제목과 JAN→DEC 빈 슬롯 12칸"><img src="assets/preview-night.png" alt="2026 NIGHT RUN 포스터 완성 예시 — 2026 NIGHT RUN 제목과 JAN→DEC 빈 슬롯 12칸" loading="lazy" width="1080" height="1920"></button>
             </figure>
             <div class="ex-body">
               <span class="ex-k">완성 예시 · EXAMPLE</span>
@@ -638,7 +673,7 @@
 
           <div class="ex">
             <figure class="ex-fig">
-              <img src="assets/preview-weekly.png" alt="AI 주간 훈련 리포트 완성 예시 — 주간 숫자 4칸과 한 줄 총평·잘한 점·다음 주 훈련" loading="lazy" width="1080" height="1920">
+              <button class="zoom-trigger" type="button" data-lightbox="weekly" data-src="assets/preview-weekly.png" data-caption="AI 주간 훈련 리포트 완성 예시 — 주간 숫자 4칸과 한 줄 총평·잘한 점·다음 주 훈련" aria-label="크게 보기: AI 주간 훈련 리포트 완성 예시 — 주간 숫자 4칸과 한 줄 총평·잘한 점·다음 주 훈련"><img src="assets/preview-weekly.png" alt="AI 주간 훈련 리포트 완성 예시 — 주간 숫자 4칸과 한 줄 총평·잘한 점·다음 주 훈련" loading="lazy" width="1080" height="1920"></button>
             </figure>
             <div class="ex-body">
               <span class="ex-k">완성 예시 · EXAMPLE</span>
@@ -835,6 +870,19 @@
     <span>© 2026 @a.jo_c — 가민 데이터 × AI 활용법</span>
   </div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="이미지 크게 보기">
+  <div class="lb-top">
+    <span class="lb-count" id="lb-count" aria-live="polite"></span>
+    <button class="zoom-btn" type="button" id="lb-close">닫기 (Esc)</button>
+  </div>
+  <figure class="lb-stage"><img id="lb-img" src="assets/preview-art.png" alt="" width="1080" height="1920" loading="lazy"></figure>
+  <div class="lb-nav">
+    <button class="zoom-btn" type="button" id="lb-prev" aria-label="이전 이미지">←</button>
+    <p class="lb-caption" id="lb-caption"></p>
+    <button class="zoom-btn" type="button" id="lb-next" aria-label="다음 이미지">→</button>
+  </div>
+</dialog>
 
 <!-- toast -->
 <div class="toast" id="toast" role="status" aria-live="polite">복사됨 ✓</div>
