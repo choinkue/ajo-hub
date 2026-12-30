@@ -1,0 +1,58 @@
+:root {
+  --bg: #0a0a0b; --surface: #121215; --ink: #f4f5f7; --body: #c9c9d1; --muted: #9c9ca5;
+  --line: rgba(255,255,255,.16); --accent: #ff5a1f;
+  --banned: #ff4d4d; --restricted: #ff9f1f; --caution: #ffd84d; --ok: #6ee7a0;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0px; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--body); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+header, main, footer { max-width: 640px; margin: 0 auto; padding: 0 18px; }
+header { padding-top: 32px; }
+.eyebrow { margin: 0; font: 700 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .2em; color: var(--muted); }
+h1 { margin: 12px 0 20px; color: var(--ink); font-size: 44px; line-height: 1.1; letter-spacing: -.03em; }
+h1 em { font-style: normal; color: var(--accent); }
+nav { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+nav a { padding: 12px 4px; text-align: center; color: var(--ink); text-decoration: none; font-size: 14px; }
+nav a + a { border-left: 1px solid var(--line); }
+section { margin-top: 36px; padding-top: 18px; border-top: 2px solid var(--ink); }
+h2 { margin: 0 0 16px; color: var(--ink); font-size: 20px; }
+h2 span { color: var(--accent); font-family: ui-monospace, Menlo, Consolas, monospace; margin-right: 8px; }
+label { display: block; margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+input:not([type="radio"]), textarea {
+  appearance: none; width: 100%; padding: 12px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); font: inherit; font-size: 20px; resize: vertical;
+}
+textarea { font-size: 16px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.big { display: block; margin-top: 16px; color: var(--accent); font-size: 44px; font-weight: 800; line-height: 1.2; }
+.sub { margin: 4px 0; color: var(--muted); font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-size: 13px; color: var(--muted); }
+fieldset label { display: inline-block; margin: 6px 16px 0 0; color: var(--body); font-size: 14px; }
+input[type="radio"] { appearance: none; width: 14px; height: 14px; margin: 0 6px 0 0; vertical-align: -2px; border: 1px solid var(--muted); border-radius: 0px; background: var(--surface); }
+input[type="radio"]:checked { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--surface); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+#taxfree { font-weight: 700; color: var(--restricted); }
+#taxfree[data-ok="true"] { color: var(--ok); }
+.hit { margin-top: 12px; padding: 14px; background: var(--surface); border-left: 4px solid var(--c); }
+.hit h3 { margin: 8px 0 0; color: var(--ink); font-size: 18px; }
+.hit p { margin: 6px 0 0; font-size: 14px; }
+.badge { display: inline-block; padding: 2px 8px; background: var(--c); color: #000; font-size: 12px; font-weight: 800; }
+.banned { --c: var(--banned); } .restricted { --c: var(--restricted); } .caution { --c: var(--caution); }
+.warn { padding: 14px; border: 1px solid var(--restricted); color: var(--ink); font-size: 14px; }
+details { margin-top: 16px; }
+summary { cursor: pointer; padding: 8px 0; font-size: 14px; }
+ul { list-style: none; margin: 0; padding: 0; }
+ul button {
+  width: 100%; margin-top: 4px; padding: 10px; text-align: left; cursor: pointer; font: inherit; font-size: 14px;
+  background: var(--surface); color: var(--body); border: 0; border-left: 4px solid var(--c);
+}
+.disclaimer { padding: 14px; border: 1px solid var(--line); font-size: 13px; }
+.disclaimer strong { display: block; color: var(--ink); }
+#partner-list a { display: block; margin-top: 8px; padding: 14px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+footer { margin-top: 36px; padding-top: 16px; padding-bottom: 40px; font-size: 12px; color: var(--muted); }
