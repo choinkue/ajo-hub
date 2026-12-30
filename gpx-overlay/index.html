@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>GPX 오버레이 · 연말결산 카드 생성기</title>
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="eyebrow">AJO_HUB / GPX OVERLAY</p>
+    <h1>러닝 기록을<br><span>한 장으로</span></h1>
+  </div>
+  <div class="toggle" role="group" aria-label="프리셋 선택">
+    <button type="button" id="tab-basic" aria-pressed="true">기본</button>
+    <button type="button" id="tab-pro" aria-pressed="false">Pro</button>
+  </div>
+</header>
+
+<main>
+  <section id="license-box" class="panel" hidden>
+    <h2>Pro 라이선스 코드</h2>
+    <p class="muted">자리표시자입니다. 형식만 확인하며 결제·서버 확인은 없습니다.</p>
+    <form id="license-form">
+      <input id="license" type="text" placeholder="AJO-PRO-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="라이선스 코드">
+      <button type="submit">열기</button>
+    </form>
+    <p id="license-msg" class="warn" role="alert"></p>
+  </section>
+  <button type="button" id="license-reset" class="link" hidden>Pro 코드 지우기</button>
+
+  <section class="panel">
+    <p class="privacy">파일은 브라우저 밖으로 나가지 않습니다. 좌표 숫자는 화면에도 이미지에도 표시하지 않습니다.</p>
+    <label class="file">
+      GPX 파일 선택 (여러 개 가능)
+      <input id="file" type="file" accept=".gpx,application/gpx+xml" multiple>
+    </label>
+    <div class="row">
+      <button type="button" id="demo">데모 불러오기</button>
+      <button type="button" id="clear">기록 지우기</button>
+    </div>
+    <p id="status" class="muted" role="status"></p>
+  </section>
+
+  <div id="results" hidden>
+    <p class="muted">내보내기 크기: <span id="export-size"></span></p>
+    <div class="grid">
+      <section class="panel">
+        <h2>투명 오버레이</h2>
+        <label>활동 <select id="activity"></select></label>
+        <label class="check"><input id="opt-transparent" type="checkbox" checked> 배경 투명</label>
+        <label class="check"><input id="opt-trim" type="checkbox" checked> 경로 첫·끝 500m 숨기기</label>
+        <p class="muted">트림은 경로 그림과 고도 그래프에만 적용됩니다. 수치는 전체 기록 기준입니다.</p>
+        <p id="trim-warning" class="warn" hidden>남는 경로가 없어 경로를 그리지 않았습니다 (총 거리 1km 이하).</p>
+        <div class="preview checker"><canvas id="cv-overlay" aria-label="오버레이 미리보기"></canvas></div>
+        <button type="button" id="dl-overlay" class="primary">오버레이 PNG 저장</button>
+      </section>
+      <section class="panel">
+        <h2>연말결산 카드</h2>
+        <p id="no-time" class="warn" hidden>시간 정보가 있는 기록이 없어 연말결산을 만들 수 없습니다.</p>
+        <div id="recap-block">
+          <label>연도 <select id="year"></select></label>
+          <div class="preview"><canvas id="cv-recap" aria-label="연말결산 미리보기"></canvas></div>
+          <button type="button" id="dl-recap" class="primary">결산 카드 PNG 저장</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
