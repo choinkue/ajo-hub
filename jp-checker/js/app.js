@@ -1,6 +1,6 @@
 import {
   parseAmount, yenToWon, addTax, removeTax, taxFreeStatus,
-  searchIngredients, buildPartnerUrl,
+  searchIngredients, searchBrands, brandStatus, buildPartnerUrl,
 } from './core.mjs';
 import { PARTNER_SLOTS } from './partners.mjs';
 
@@ -62,9 +62,11 @@ $('net').addEventListener('input', () => renderTax('net'));
 $('gross').addEventListener('input', () => renderTax('gross'));
 document.querySelectorAll('input[name="taxrate"]').forEach((r) => r.addEventListener('change', () => renderTax(lastTaxSource)));
 
-// ── 성분 검색
+// ── 성분·브랜드 검색
 const LABEL = { banned: '반입 금지', restricted: '반입 제한', caution: '주의' };
+const ORDER = { banned: 0, restricted: 1, caution: 2 };
 let ingredients = null;
+let brands = [];
 let loadFailed = false;
 
 function card(item) {
@@ -78,17 +80,41 @@ function card(item) {
   return box;
 }
 
+function brandCard(brand) {
+  const status = brandStatus(brand, ingredients);
+  const box = el('article', '', `hit brand ${status}`);
+  box.append(el('span', `${LABEL[status]} · 브랜드`, 'badge'), el('h3', brand.ko));
+  const sub = el('p', `${brand.en} · `, 'sub');
+  const ja = el('span', brand.ja);
+  ja.lang = 'ja';
+  sub.append(ja);
+  box.append(sub, el('p', brand.note));
+  return box;
+}
+
 function renderSearch() {
   const q = $('q').value.trim();
   const out = $('results');
   out.replaceChildren();
   if (loadFailed) return out.append(el('p', '성분 사전을 불러오지 못했습니다. 판정할 수 없습니다.', 'warn'));
   if (!ingredients || q.length < 2) return;
+
+  const brandHits = searchBrands(q, brands);
   const hits = searchIngredients(q, ingredients);
-  if (!hits.length) {
-    return out.append(el('p', '사전에 없는 성분입니다. 반입해도 된다는 뜻이 아닙니다. 관세청·식약처에 확인하세요.', 'warn'));
+  // 브랜드에 매핑된 성분도 함께 보여 주고, 이미 직접 검출된 성분은 중복해서 넣지 않습니다.
+  const merged = [...hits];
+  for (const brand of brandHits) {
+    for (const id of brand.ingredientIds || []) {
+      const item = ingredients.find((i) => i.id === id);
+      if (item && !merged.includes(item)) merged.push(item);
+    }
   }
-  out.append(...hits.map(card));
+  merged.sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+
+  if (!brandHits.length && !merged.length) {
+    return out.append(el('p', '사전에 없는 성분·브랜드입니다. 반입해도 된다는 뜻이 아닙니다. 관세청·식약처에 확인하세요.', 'warn'));
+  }
+  out.append(...brandHits.map(brandCard), ...merged.map(card));
 }
 
 function renderList() {
@@ -102,10 +128,31 @@ function renderList() {
   }));
 }
 
+function renderBrandList() {
+  const list = $('brand-all');
+  if (!list) return;
+  list.replaceChildren(...brands.map((b) => {
+    const li = el('li');
+    const status = brandStatus(b, ingredients);
+    const button = el('button', `${LABEL[status]} · ${b.ko}`, status);
+    button.type = 'button';
+    button.addEventListener('click', () => { $('q').value = b.ko; renderSearch(); $('q').focus(); });
+    li.append(button);
+    return li;
+  }));
+}
+
 $('q').addEventListener('input', renderSearch);
 fetch(new URL('../data/banned-ingredients.json', import.meta.url))
   .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
-  .then((data) => { ingredients = data.ingredients; $('updated').textContent = data.updated; renderList(); renderSearch(); })
+  .then((data) => {
+    ingredients = data.ingredients;
+    brands = data.brands || [];
+    $('updated').textContent = data.updated;
+    renderList();
+    renderBrandList();
+    renderSearch();
+  })
   .catch(() => { loadFailed = true; renderSearch(); });
 
 // ── 제휴 슬롯

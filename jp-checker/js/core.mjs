@@ -61,6 +61,31 @@ export function searchIngredients(query, ingredients) {
   return [...found].sort((a, b) => order[a.status] - order[b.status]);
 }
 
+// 브랜드명은 입력이 브랜드 이름의 일부이거나, 입력이 브랜드 이름을 품은 짧은 이름(예: '이브A정')일 때만 찾습니다.
+// 성분표 전체를 붙여넣은 긴 입력에서 'イブ'가 'イブプロフェン'에 걸리는 오탐을 막기 위한 규칙입니다.
+export function searchBrands(query, brands = []) {
+  const q = normalize(query);
+  if (q.length < 2) return [];
+  const found = [];
+  for (const brand of brands) {
+    const keys = [brand.ko, brand.en, brand.ja, ...(brand.aliases || [])]
+      .map((n) => normalize(n))
+      .filter((k) => k.length >= 2);
+    if (keys.some((key) => key.includes(q) || (q.includes(key) && q.length - key.length <= 5))) found.push(brand);
+  }
+  return found;
+}
+
+// 브랜드에 매핑된 성분 중 가장 높은 위험 상태를 배지로 씁니다. 연결 성분이 없으면 'caution'(확인 필요).
+export function brandStatus(brand, ingredients) {
+  const order = { banned: 0, restricted: 1, caution: 2 };
+  const levels = (brand.ingredientIds || [])
+    .map((id) => ingredients.find((item) => item.id === id)?.status)
+    .filter(Boolean)
+    .sort((a, b) => order[a] - order[b]);
+  return levels[0] || 'caution';
+}
+
 // 링크가 비었거나 https 가 아니면 null → 슬롯 숨김
 export function buildPartnerUrl(slot) {
   if (!slot?.url) return null;

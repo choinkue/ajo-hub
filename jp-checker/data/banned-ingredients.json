@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "참고용 사전. 관세청·식약처 원문 대조 전 자료이며, 여기에 없다고 반입이 허용되는 것은 아닙니다.",
   "ingredients": [
     {
@@ -9,7 +9,7 @@
       "en": "Allyl isopropyl acetyl urea",
       "ja": "アリルイソプロピルアセチル尿素",
       "aliases": ["알릴이소프로필아세틸요소", "allylisopropylacetylurea", "apronalide", "아프로날리드", "アプロナリド"],
-      "reason": "국내 미허가 진정 성분으로 반입 금지. 일본 진통제 일부(이브 계열 등)에 들어 있습니다. 같은 브랜드도 제품마다 성분이 다릅니다."
+      "reason": "국내에도 '그날엔큐정'처럼 허가·유통 중인 제품이 있지만, 해외에서 들여오는 알릴이소프로필아세틸우레아 함유 진통제는 마약류(향정신성의약품)로 반입 금지입니다. 일본 진통제 일부(이브 A정·바파린 프리미엄 등)에 들어 있으며, 같은 브랜드도 제품마다 성분이 다릅니다."
     },
     {
       "id": "dihydrocodeine",
@@ -18,16 +18,16 @@
       "en": "Dihydrocodeine",
       "ja": "ジヒドロコデイン",
       "aliases": ["다이하이드로코데인", "디하이드로코데인", "dihydrocodeine phosphate", "ジヒドロコデインリン酸塩", "リン酸ジヒドロコデイン"],
-      "reason": "마약류(아편계 진해 성분). 일본 일부 감기약·기침약에 들어 있으며 반입 금지입니다."
+      "reason": "마약류(오피오이드계 아편 성분). 일본 일부 감기약·기침약(파브론 골드A·신루루A골드s 등)에 들어 있으며 반입 금지입니다."
     },
     {
-      "id": "dl-methylephedrine",
+      "id": "dextromethorphan",
       "status": "banned",
-      "ko": "dl-메틸에페드린",
-      "en": "dl-Methylephedrine",
-      "ja": "dl-メチルエフェドリン",
-      "aliases": ["메틸에페드린", "methylephedrine", "メチルエフェドリン", "dl-methylephedrine hydrochloride", "dl-メチルエフェドリン塩酸塩"],
-      "reason": "에페드린 계열 성분으로 반입 금지로 분류합니다. 국내 일부 감기약에도 쓰이는 성분이라 공식 기준 확인이 특히 필요합니다."
+      "ko": "덱스트로메토르판",
+      "en": "Dextromethorphan",
+      "ja": "デキストロメトルファン",
+      "aliases": ["덱스트로메트로판", "dextromethorphan hydrobromide", "デキストロメトルファン臭化水素酸塩", "デキストロメトルファン臭化水素酸塩水和物"],
+      "reason": "관세청이 향정신성의약품으로 분류·단속하는 진해 성분입니다. 일본 감기약·기침약 일부(신루루A골드DXα·신콘택·메지콘 등)에 들어 있으며 반입이 금지됩니다."
     },
     {
       "id": "codeine",
@@ -39,6 +39,51 @@
       "reason": "마약류(아편계). 기침약 등에 들어 있으며 반입 금지입니다."
     },
     {
+      "id": "thc-cbd",
+      "status": "banned",
+      "ko": "THC·CBD(대마 성분)",
+      "en": "THC / CBD (Cannabinoids)",
+      "ja": "THC・CBD（大麻成分）",
+      "aliases": ["THC", "CBD", "THC/CBD", "THC·CBD", "THC CBD", "테트라히드로카나비놀", "tetrahydrocannabinol", "テトラヒドロカンナビノール", "칸나비디올", "cannabidiol", "カンナビジオール", "카나비놀", "cannabinol", "カンナビノール", "대마", "헴프", "hemp"],
+      "reason": "대마에서 나오는 성분으로 마약류(대마) 관리 대상입니다. CBD라도 식약처 승인 없이 들여오면 반입 금지입니다. 일본 건강보조식품·사탕·오일 등에 들어 있을 수 있습니다."
+    },
+    {
+      "id": "benzodiazepines",
+      "status": "banned",
+      "ko": "벤조디아제팜계",
+      "en": "Benzodiazepines",
+      "ja": "ベンゾジアゼピン系",
+      "aliases": ["벤조디아제팜", "benzodiazepine", "알프라졸람", "alprazolam", "アルプラゾラム", "디아제팜", "diazepam", "ジアゼパム", "에티졸람", "etizolam", "エチゾラム", "트리아졸람", "triazolam", "トリアゾラム", "로라제팜", "lorazepam", "ロラゼパム", "클로나제팜", "clonazepam", "クロナゼパム", "브로마제팜", "bromazepam", "ブロマゼパム", "플루니트라제팜", "flunitrazepam", "フルニトラゼパム", "클로티아제팜", "clotiazepam", "クロチアゼパム", "니트라제팜", "nitrazepam", "ニトラゼパム", "클로르디아제폭시드", "chlordiazepoxide", "메다제팜", "medazepam", "에틸로플라제페이트", "ethyl loflazepate"],
+      "reason": "마약류(향정신성의약품)로 관리되는 수면·신경안정 성분입니다. 해외에서 구입·처방받은 벤조디아제팜 계열 제품은 반입 금지이며, 적발 시 마약류 관리에 관한 법률에 따라 처벌될 수 있습니다."
+    },
+    {
+      "id": "zolpidem",
+      "status": "banned",
+      "ko": "졸피뎀",
+      "en": "Zolpidem",
+      "ja": "ゾルピデム",
+      "aliases": ["졸피뎀타르타르산염", "zolpidem tartrate", "ゾルピデム酒石酸塩", "스틸녹스", "stilnox", "앰비엔", "ambien", "マイスリー", "myslee"],
+      "reason": "마약류(향정신성의약품) 수면제 성분입니다. 관세청이 반입 불법 의약품으로 안내하는 성분으로, 해외에서 구입한 제품은 반입 금지입니다."
+    },
+    {
+      "id": "methylphenidate",
+      "status": "banned",
+      "ko": "메틸페니데이트",
+      "en": "Methylphenidate",
+      "ja": "メチルフェニデート",
+      "aliases": ["메칠페니데이트", "methylphenidate hydrochloride", "メチルフェニデート塩酸塩", "리탈린", "ritalin", "リタリン", "콘서타", "concerta", "コンサータ"],
+      "reason": "마약류(향정신성의약품)로 무기 또는 5년 이상의 징역까지 가능한 반입 금지 성분입니다. ADHD 치료제 등에 들어 있습니다."
+    },
+    {
+      "id": "dl-methylephedrine",
+      "status": "restricted",
+      "ko": "dl-메틸에페드린",
+      "en": "dl-Methylephedrine",
+      "ja": "dl-メチルエフェドリン",
+      "aliases": ["메틸에페드린", "methylephedrine", "メチルエフェドリン", "dl-methylephedrine hydrochloride", "dl-メチルエフェドリン塩酸塩"],
+      "reason": "국내 '판콜에스' 등 일반의약품(OTC)에 쓰이는 성분이며, 마약류관리법 시행령 별표 8 원료물질 1군에는 해당하지 않습니다. 다만 주일 총영사관이 메틸에페드린 계열 일부를 반입 제한 가능 성분으로 안내하므로 과량 반입은 피하고 세관 확인을 권합니다."
+    },
+    {
       "id": "phenylpropanolamine",
       "status": "restricted",
       "ko": "페닐프로판올아민",
@@ -48,13 +93,22 @@
       "reason": "출혈성 뇌졸중 위험으로 국내에서 판매 중지된 성분입니다. 가져오지 않는 것을 권합니다."
     },
     {
-      "id": "dextromethorphan",
+      "id": "isopropylantipyrine",
       "status": "restricted",
-      "ko": "덱스트로메토르판",
-      "en": "Dextromethorphan",
-      "ja": "デキストロメトルファン",
-      "aliases": ["덱스트로메트로판", "dextromethorphan hydrobromide", "デキストロメトルファン臭化水素酸塩"],
-      "reason": "국내에서 향정신성의약품 관리 대상이 될 수 있는 진해 성분입니다. 제형·함량에 따라 취급이 달라 반입 전 확인이 필요합니다."
+      "ko": "이소프로필안티피린",
+      "en": "Isopropylantipyrine",
+      "ja": "イソプロピルアンチピリン",
+      "aliases": ["isopropyphenazone", "isopropyl antipyrine", "イソプロピルアンチピリン"],
+      "reason": "주일 총영사관이 반입 제한 가능 성분으로 안내하는 진통·해열 성분입니다. 일본 감기약·진통제 일부에 들어 있으니 세관 확인이 필요합니다."
+    },
+    {
+      "id": "melatonin",
+      "status": "restricted",
+      "ko": "멜라토닌",
+      "en": "Melatonin",
+      "ja": "メラトニン",
+      "aliases": ["melatonin", "メラトニン", "멜라토닌 함유"],
+      "reason": "국내에서는 전문의약품으로 허가된 수면 성분입니다. 식약처가 국내 반입차단 대상 원료·성분으로 지정해 해외 제품은 통관이 보류될 수 있으니 확인이 필요합니다."
     },
     {
       "id": "pseudoephedrine",
@@ -82,6 +136,89 @@
       "ja": "ブロモバレリル尿素",
       "aliases": ["브롬발레릴요소", "bromisoval", "ブロムワレリル尿素"],
       "reason": "의존·과량 위험이 알려진 진정 성분입니다. 일본 일부 진통제에 들어 있어 주의가 필요합니다."
+    }
+  ],
+  "brands": [
+    {
+      "id": "eve",
+      "ko": "이브",
+      "en": "EVE",
+      "ja": "イブ",
+      "aliases": ["이브 A정", "이브 A정 EX", "이브 퀵 두통약", "이브 퀵 두통약 DX", "이브 스리샷 프리미엄", "에브", "EVE A", "EVE QUICK", "EVE THREE SHOT", "イブA錠", "イブA錠EX", "イブクイック頭痛薬", "イブクイック頭痛薬DX", "イブスリーショットプレミアム"],
+      "ingredientIds": ["allylisopropylacetylurea"],
+      "note": "진통제 브랜드입니다. 이브 A정·이브 퀵 두통약 등 일부 제품에 알릴이소프로필아세틸우레아(반입 금지)가 들어 있습니다. 이브 스리샷 프리미엄처럼 이 성분이 없는 제품도 있으니 상자 뒷면의 成分 표를 확인하세요."
+    },
+    {
+      "id": "pabron",
+      "ko": "파브론",
+      "en": "Pabron",
+      "ja": "パブロン",
+      "aliases": ["파브론 골드A", "파브론 골드 A", "파브론 골드에이", "파브론S골드W", "Pabron Gold A", "パブロンゴールドA", "パブロンSゴールドW"],
+      "ingredientIds": ["dihydrocodeine", "dl-methylephedrine"],
+      "note": "일본 종합감기약 브랜드입니다. 파브론 골드A·파브론S골드W에는 디히드로코데인(마약류·반입 금지)과 dl-메틸에페드린이 들어 있습니다. 제품명 끝 글자까지 확인하세요."
+    },
+    {
+      "id": "bufferin",
+      "ko": "버퍼린",
+      "en": "Bufferin",
+      "ja": "バファリン",
+      "aliases": ["바파린", "버퍼린 A", "버퍼린 프리미엄", "Bufferin A", "バファリンA", "バファリンプレミアム", "バファリンプレミアムDXクイック"],
+      "ingredientIds": ["allylisopropylacetylurea"],
+      "note": "버퍼린 A는 아스피린 계열이지만, 버퍼린 프리미엄에는 알릴이소프로필아세틸우레아(반입 금지)가 들어 있습니다. 버퍼린 프리미엄 DX 퀵+ 등 성분이 다른 제품도 있으니 상자 뒷면 성분표를 확인하세요."
+    },
+    {
+      "id": "rohto",
+      "ko": "로토",
+      "en": "Rohto",
+      "ja": "ロート",
+      "aliases": ["로토 V5", "로토 프리미엄", "Rohto V5", "ロートV5", "ロートジー", "ロートプレミアム"],
+      "ingredientIds": [],
+      "note": "안약·눈영양제 브랜드입니다. 사전에 등록된 반입 금지 성분은 확인되지 않았지만 제품별 성분이 다르고, 자가사용 분을 넘는 수량은 세관 확인 대상이 될 수 있습니다. 상자 뒷면 성분표를 확인하세요."
+    },
+    {
+      "id": "cabagin",
+      "ko": "카베진",
+      "en": "Cabagin",
+      "ja": "キャベジン",
+      "aliases": ["카베진 코와", "카베진 코와 α", "Cabagin Kowa", "キャベジンコーワα", "キャベジンコーワアルファ"],
+      "ingredientIds": [],
+      "note": "위장약 브랜드입니다. 사전에 등록된 반입 금지 성분은 확인되지 않았지만, 자가사용 분을 넘는 수량은 세관 확인 대상이 될 수 있으니 상자 뒷면 성분표를 확인하세요."
+    },
+    {
+      "id": "lulu",
+      "ko": "루루",
+      "en": "Lulu",
+      "ja": "ルル",
+      "aliases": ["신루루", "신루루 A골드s", "신루루 A골드 DXα", "루루어택", "新ルルAゴールドs", "新ルルAゴールドDXα", "ルルアタック"],
+      "ingredientIds": ["dihydrocodeine", "dextromethorphan"],
+      "note": "감기약 브랜드입니다. 신루루A골드s에는 디히드로코데인(마약류·반입 금지), 신루루A골드DXα에는 덱스트로메토르판(향정신성의약품·반입 금지)이 들어 있습니다. 제품마다 성분이 다릅니다."
+    },
+    {
+      "id": "benzablock",
+      "ko": "벤자블록",
+      "en": "Benza Block",
+      "ja": "ベンザブロック",
+      "aliases": ["벤자블록 L", "벤자블록 IP", "벤자블록 IP 프리미엄", "Benza Block L", "ベンザブロックL", "ベンザブロックIP"],
+      "ingredientIds": ["dihydrocodeine", "dextromethorphan"],
+      "note": "감기약 브랜드입니다. 벤자블록 L에는 디히드로코데인(마약류·반입 금지), 일부 제품에는 덱스트로메토르판(향정신성의약품·반입 금지)이 들어 있습니다."
+    },
+    {
+      "id": "contac",
+      "ko": "신콘택",
+      "en": "Contac",
+      "ja": "コンタック",
+      "aliases": ["신콘택 감기종합", "콘택 감기약", "新コンタックかぜ総合", "コンタック"],
+      "ingredientIds": ["dextromethorphan"],
+      "note": "감기약 브랜드입니다. 신콘택 감기종합에는 덱스트로메토르판(향정신성의약품·반입 금지)이 들어 있습니다."
+    },
+    {
+      "id": "medicon",
+      "ko": "메지콘",
+      "en": "Medicon",
+      "ja": "メジコン",
+      "aliases": ["메지콘 기침약", "メジコンせき止め錠", "メジコンせき止め錠Pro"],
+      "ingredientIds": ["dextromethorphan"],
+      "note": "기침약 브랜드입니다. 메지콘 정 Pro에는 덱스트로메토르판(향정신성의약품·반입 금지)이 들어 있습니다."
     }
   ]
 }
