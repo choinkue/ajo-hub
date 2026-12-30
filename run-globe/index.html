@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="GPX 파일을 내 브라우저에서만 읽어 3D 지구본 러닝 트랙과 12개월 격자 PNG를 만듭니다.">
+<meta name="theme-color" content="#0A0A0B">
+<title>R-GLOBE — GPX 러닝 지구본 생성기</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="run-globe.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">← @a.jo_c 홈</a>
+  <nav aria-label="섹션 바로가기">
+    <a href="#input">파일</a>
+    <a href="#preview">미리보기</a>
+    <a href="#months">월별</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <h1>R-GLOBE</h1>
+  <p class="lead">GPX를 올리면 3D 지구본 러닝 트랙과 12개월 격자를 만듭니다. 파일은 <b>이 브라우저 안에서만</b> 읽고 어디에도 올리지 않아요.</p>
+  <noscript><p class="notice">이 도구는 JavaScript가 필요해요.</p></noscript>
+
+  <section id="input" aria-labelledby="input-title">
+    <h2 id="input-title">1. 파일</h2>
+    <div class="row">
+      <label class="btn btn-primary" for="file">GPX 파일 선택 (여러 개 가능)</label>
+      <input class="visually-hidden" type="file" id="file" accept=".gpx,application/gpx+xml" multiple>
+      <button class="btn" type="button" id="demo">데모 불러오기</button>
+    </div>
+    <label class="check"><input type="checkbox" id="trim" checked> 처음·끝 500m 숨기기 (집 위치 보호)</label>
+    <p class="hint">숫자 통계는 전체 기록으로 계산하고, 그림에서만 구간을 숨깁니다. 코스가 중간에 집 앞을 다시 지나면 그 부분은 남아요.</p>
+    <p class="notice" id="status" role="status" aria-live="polite">아직 불러온 기록이 없어요.</p>
+  </section>
+
+  <section id="preview" aria-labelledby="preview-title">
+    <h2 id="preview-title">2. 미리보기 · 저장</h2>
+    <div class="row" id="year-row" hidden>
+      <label for="year">연도</label>
+      <select id="year"></select>
+    </div>
+    <canvas id="poster" width="1080" height="1920" tabindex="0" role="img"
+      aria-label="3D 지구본 러닝 트랙 포스터 미리보기. 화살표 키로 지구본을 돌릴 수 있어요."></canvas>
+    <div class="rotate" role="group" aria-label="지구본 회전">
+      <button class="btn" type="button" data-rot="left" aria-label="왼쪽으로 돌리기">←</button>
+      <button class="btn" type="button" data-rot="up" aria-label="위로 돌리기">↑</button>
+      <button class="btn" type="button" data-rot="down" aria-label="아래로 돌리기">↓</button>
+      <button class="btn" type="button" data-rot="right" aria-label="오른쪽으로 돌리기">→</button>
+      <button class="btn" type="button" data-rot="reset">처음 각도</button>
+    </div>
+    <p class="hint">트랙은 보이도록 확대해 그립니다(실제 축척 아님). 좌표 숫자는 화면에도 이미지에도 표시하지 않아요.</p>
+    <label class="check"><input type="checkbox" id="transparent"> 배경 투명</label>
+    <button class="btn btn-primary wide" type="button" id="save" disabled>1080×1920 PNG 저장</button>
+  </section>
+
+  <section id="months" aria-labelledby="months-title">
+    <h2 id="months-title">3. 기록 요약</h2>
+    <dl class="stats">
+      <div><dt>거리</dt><dd id="s-dist">—</dd></div>
+      <div><dt>시간</dt><dd id="s-time">—</dd></div>
+      <div><dt>평균 페이스</dt><dd id="s-pace">—</dd></div>
+      <div><dt>고도 상승</dt><dd id="s-gain">—</dd></div>
+      <div><dt>최고 속도 (10초)</dt><dd id="s-max">—</dd></div>
+      <div><dt>러닝 수</dt><dd id="s-runs">—</dd></div>
+    </dl>
+    <ol class="month-grid" id="month-grid" aria-label="월별 거리"></ol>
+  </section>
+</main>
+
+<script src="gpx.js"></script>
+<script src="globe.js"></script>
+<script src="sample/demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
